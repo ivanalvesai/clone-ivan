@@ -1,0 +1,69 @@
+# Clone-Ivan Pipeline Configuration
+# Adjust settings based on your hardware and preferences
+
+# TTS Engine: "xtts" (local, free) or "elevenlabs" (API, premium)
+tts:
+  engine: "xtts"
+  language: "pt"  # pt, en, es, fr, de, it, ja, zh, etc.
+
+  # XTTS v2 settings (local)
+  xtts:
+    model: "tts_models/multilingual/multi-dataset/xtts_v2"
+    # Reference audio for voice cloning (10-30 seconds of your voice)
+    reference_audio: "input/voice_reference.wav"
+    speed: 1.0
+    temperature: 0.7
+
+  # ElevenLabs settings (API)
+  elevenlabs:
+    api_key: ""  # Set via ELEVENLABS_API_KEY env var or here
+    voice_id: ""  # Your cloned voice ID
+    model: "eleven_multilingual_v2"
+    stability: 0.5
+    similarity_boost: 0.75
+
+# Lip-sync Engine: "sadtalker" (stable, lightweight)
+lipsync:
+  engine: "sadtalker"
+  sadtalker:
+    # Face image to animate
+    reference_face: "input/reference_face.jpg"
+    # Video quality
+    size: 256  # 256 or 512
+    preprocess: "crop"  # crop, resize, full
+    still_mode: false  # true = less head movement
+    expression_scale: 1.0
+    enhancer: "gfpgan"  # gfpgan or RestoreFormer
+
+# Face Swap (optional step)
+faceswap:
+  enabled: false
+  engine: "facefusion"
+  facefusion:
+    # Source face (the face to put on the video)
+    source_face: "input/swap_face.jpg"
+    face_enhancer: "gfpgan_1.4"
+
+# Video Upscaling
+upscale:
+  enabled: true
+  engine: "realesrgan"
+  realesrgan:
+    scale: 2  # 2x or 4x
+    model: "RealESRGAN_x2plus"  # RealESRGAN_x2plus, RealESRGAN_x4plus
+    face_enhance: true  # Use GFPGAN for face enhancement
+
+# Pipeline settings
+pipeline:
+  # Chunk long scripts into segments (seconds per chunk)
+  chunk_duration: 30
+  # Output format
+  output_format: "mp4"
+  # Output resolution (null = auto based on upscale)
+  output_resolution: null
+  # Keep intermediate files for debugging
+  keep_intermediate: false
+  # Output directory
+  output_dir: "output"
+  # Temp directory for intermediate files
+  temp_dir: "temp"

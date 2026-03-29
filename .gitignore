@@ -1,0 +1,47 @@
+# Models (downloaded on first run)
+models/
+checkpoints/
+gfpgan/
+
+# Output
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude
+.claude/
+
+# Temp
+*.tmp
+*.log
+
+# Reference images (user-specific)
+input/*.jpg
+input/*.jpeg
+input/*.png
+input/*.mp4
+!input/.gitkeep
+
+# External tools (cloned on setup)
+external/
