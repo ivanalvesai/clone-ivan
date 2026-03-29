@@ -46,9 +46,37 @@ pip install torch torchaudio torchvision --index-url https://download.pytorch.or
 # Dependências
 pip install -r requirements.txt
 
+# Hugging Face CLI (para baixar modelos)
+pip install huggingface_hub[cli]
+huggingface-cli login
+
 # SadTalker
 git clone --depth 1 https://github.com/OpenTalker/SadTalker.git external/SadTalker
 pip install -r external/SadTalker/requirements.txt
+```
+
+## Contas e Logins Necessários
+
+### Hugging Face (obrigatório, gratuito)
+Os modelos de IA (XTTS v2, SadTalker) estão hospedados no Hugging Face e exigem aceitar os termos de uso.
+
+1. Criar conta gratuita: https://huggingface.co/join
+2. Criar token de acesso: https://huggingface.co/settings/tokens (acesso "Read")
+3. Aceitar licença do XTTS v2: https://huggingface.co/coqui/XTTS-v2
+4. Rodar `huggingface-cli login` e colar o token
+
+### ElevenLabs (opcional, para voz premium)
+Só necessário se quiser qualidade de voz superior à do XTTS local.
+
+1. Criar conta: https://elevenlabs.io
+2. Clonar sua voz no painel
+3. Copiar API key e voice_id para `config.yaml`
+
+### ffmpeg (obrigatório)
+Necessário para processamento de vídeo/áudio.
+
+```batch
+winget install Gyan.FFmpeg
 ```
 
 ## Preparação
