@@ -233,3 +233,20 @@ winget install FFmpeg
 - Grave uma amostra de voz mais longa (30s)
 - Use um ambiente silencioso
 - Ajuste `temperature` e `speed` no config
+
+## Para Desenvolvedores
+
+Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para:
+- Arquitetura e fluxo de dados do pipeline
+- Como adicionar novas engines (TTS, lip-sync, face swap, upscale)
+- Interfaces que cada engine deve implementar
+- Lista de engines candidatas para upgrades
+- Convenções de código e testes
+
+## Licença
+
+Uso pessoal e educacional. Cada ferramenta integrada possui sua própria licença:
+- XTTS v2: [Coqui Public Model License](https://coqui.ai/cpml)
+- SadTalker: MIT License
+- FaceFusion: Open-source (uso pessoal)
+- Real-ESRGAN: BSD-3-Clause
